@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Kiss Day Shraddha</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes rain {
+            0% { transform: translateY(-50px); opacity: 0; }
+            30% { opacity: 0.6; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+        @keyframes kiss-pop {
+            0% { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+            20% { transform: scale(1.4) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) translateY(-200px) rotate(30deg); opacity: 0; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-rain { animation: rain linear infinite; }
+        .animate-kiss-pop { animation: kiss-pop 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
+        .animate-marquee { animation: marquee 20s linear infinite; }
+        
+        body { background-color: #0a0a1a; margin: 0; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useCallback, useEffect, useRef } = React;
+
+        const App = () => {
+            const [kisses, setKisses] = useState([]);
+            const [kissCount, setKissCount] = useState(0);
+
+            const media = {
+                gif: "https://raw.githubusercontent.com/sujal746/gif/main/289d10bc4ed6bb640b905c9149cf739e.gif",
+                img1: "https://raw.githubusercontent.com/sujal746/gif/main/images%20(5).jpeg",
+                img2: "https://raw.githubusercontent.com/sujal746/gif/main/images%20(6).jpeg",
+                vid1: "https://raw.githubusercontent.com/sujal746/gif/main/images.mp4",
+                vid2: "https://raw.githubusercontent.com/sujal746/gif/main/images%20(1).mp4",
+                vid3: "https://raw.githubusercontent.com/sujal746/gif/main/images%20(2).mp4",
+                vid4: "https://raw.githubusercontent.com/sujal746/gif/main/images%20(3).mp4"
+            };
+
+            const handleInteraction = useCallback((e) => {
+                const x = e.clientX || (e.touches && e.touches[0].clientX);
+                const y = e.clientY || (e.touches && e.touches[0].clientY);
+                
+                if (!x || !y) return;
+
+                const id = Date.now();
+                const emojis = ['💋', '😘', '👄', '💏', '💖', '💕'];
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                setKisses((prev) => [...prev, { id, x, y, emoji }]);
+                setKissCount(prev => prev + 1);
+
+                setTimeout(() => {
+                    setKisses((prev) => prev.filter((k) => k.id !== id));
+                }, 1500);
+            }, []);
+
+            return (
+                <div 
+                    className="min-h-screen text-white font-sans overflow-x-hidden relative"
+                    onMouseDown={handleInteraction}
+                    onTouchStart={handleInteraction}
+                >
+                    {/* Fixed Rainy Background */}
+                    <div className="fixed inset-0 pointer-events-none z-0">
+                        <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/50 via-purple-950/30 to-[#0a0a1a]"></div>
+                        {[...Array(30)].map((_, i) => (
+                            <div 
+                                key={i}
+                                className="absolute bg-blue-400/40 w-[1px] h-[40px] animate-rain"
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    animationDuration: `${0.6 + Math.random() * 0.8}s`,
+                                    animationDelay: `${Math.random() * 2}s`,
+                                    top: '-100px'
+                                }}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Content Feed */}
+                    <main className="relative z-20 w-full max-w-lg mx-auto px-4 pt-12 pb-24 space-y-12">
+                        
+                        {/* Hero Section */}
+                        <section className="text-center space-y-4 py-10">
+                            <div className="inline-flex items-center bg-rose-500/20 px-8 py-3 rounded-full border border-rose-500/30 backdrop-blur-md animate-bounce-slow">
+                                <span className="text-base uppercase tracking-[0.4em] font-black text-rose-300">Happy Kiss Day</span>
+                            </div>
+                            <h1 className="text-7xl font-black tracking-tighter bg-gradient-to-r from-rose-400 via-white to-blue-400 bg-clip-text text-transparent">
+                                Shraddha
+                            </h1>
+                            <p className="text-slate-400 text-sm font-medium px-10 leading-relaxed">
+                                I need more kisses, and more, and more of you everyday... 💋
+                            </p>
+                        </section>
+
+                        {/* Main GIF */}
+                        <div className="relative group">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-rose-600 to-blue-600 rounded-[2.5rem] blur opacity-25"></div>
+                            <div className="relative rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl bg-black">
+                                <img src={media.gif} alt="Kissing" className="w-full aspect-square object-cover" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8 text-left">
+                                   <div className="flex items-center gap-2 text-rose-400 mb-1">
+                                     <span>❤️</span>
+                                     <span className="text-xs font-bold uppercase tracking-widest">Always & Forever</span>
+                                   </div>
+                                   <p className="text-xl font-bold">You're my favorite rain.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Scrolling Phrases */}
+                        <div className="flex overflow-hidden py-4 gap-4 select-none">
+                            <div className="flex animate-marquee gap-4 whitespace-nowrap">
+                                {['I Love You ❤️', 'My Beautiful Doll 💋', 'Cozy Rainy Hugs 🌧️', 'Million Kisses 💏', 'Soulmates Forever ✨', 'I Love You ❤️', 'My Beautiful Doll 💋'].map((text, i) => (
+                                    <span key={i} className="px-6 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-slate-300">
+                                        {text}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Media Grid */}
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-4">
+                                <div className="rounded-3xl overflow-hidden border border-white/10 h-64 relative bg-slate-900 shadow-xl">
+                                    <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                                        <source src={media.vid1} type="video/mp4" />
+                                    </video>
+                                </div>
+                                <div className="rounded-3xl overflow-hidden border border-white/10 h-40 shadow-xl bg-slate-900">
+                                    <img src={media.img1} className="w-full h-full object-cover" />
+                                </div>
+                            </div>
+                            <div className="space-y-4 pt-8">
+                                <div className="rounded-3xl overflow-hidden border border-white/10 h-40 shadow-xl bg-slate-900">
+                                    <img src={media.img2} className="w-full h-full object-cover" />
+                                </div>
+                                <div className="rounded-3xl overflow-hidden border border-white/10 h-64 relative bg-slate-900 shadow-xl">
+                                    <video autoPlay loop muted playsInline className="w-full h-full object-cover">
+                                        <source src={media.vid2} type="video/mp4" />
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Adorable Message Box */}
+                        <div className="rounded-[2.5rem] p-10 glass text-center relative overflow-hidden group">
+                            <div className="relative z-10 space-y-4">
+                                <div className="flex justify-center gap-2 text-rose-400 text-xl">
+                                    <span>❤️</span><span>❤️</span><span>❤️</span>
+                                </div>
+                                <p className="text-2xl font-medium italic text-slate-200 leading-relaxed">
+                                    "Every drop of rain reminds me of a kiss from you."
+                                </p>
+                                <div className="pt-4 text-yellow-400">✨</div>
+                            </div>
+                        </div>
+
+                        <footer className="text-center py-10 opacity-40">
+                            <p className="text-[10px] uppercase tracking-[0.5em] font-bold">Happiest Kiss Day Doll</p>
+                        </footer>
+                    </main>
+
+                    {/* Counter */}
+                    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+                        <div className="bg-white/10 backdrop-blur-2xl border border-white/20 px-6 py-3 rounded-full flex items-center gap-3 shadow-2xl">
+                            <div className="bg-rose-500 w-4 h-4 rounded-full animate-pulse"></div>
+                            <span className="text-sm font-black tracking-tight text-white">
+                                KISSES: {kissCount}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Kiss Effects */}
+                    {kisses.map((kiss) => (
+                        <div
+                            key={kiss.id}
+                            className="fixed pointer-events-none animate-kiss-pop text-6xl z-[60] select-none"
+                            style={{ left: kiss.x - 30, top: kiss.y - 30 }}
+                        >
+                            {kiss.emoji}
+                        </div>
+                    ))}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Text-only Adorable Section */}
+        <div className="rounded-[2.5rem] p-10 border border-white/10 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm text-center shadow-2xl relative overflow-hidden group">
+          <div className="absolute -top-10 -right-10 w-32 h-32 bg-rose-500/10 blur-3xl rounded-full group-hover:bg-rose-500/20 transition-colors"></div>
+          <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500/10 blur-3xl rounded-full group-hover:bg-blue-400/20 transition-colors"></div>
+          
+          <div className="relative z-10 space-y-4">
+            <div className="flex justify-center gap-2 text-rose-400 animate-pulse">
+              <Heart size={20} fill="currentColor" />
+              <Heart size={20} fill="currentColor" />
+              <Heart size={20} fill="currentColor" />
+            </div>
+            <p className="text-2xl font-medium italic text-slate-200 leading-relaxed">
+              "Every drop of rain reminds me of a kiss from you."
+            </p>
+            <div className="flex justify-center pt-4">
+              <Sparkles size={16} className="text-yellow-400" />
+            </div>
+          </div>
+        </div>
+
+        {/* Final Footer Label */}
+        <footer className="text-center py-10 opacity-40">
+           <p className="text-[10px] uppercase tracking-[0.5em] font-bold">Happiest Kiss Day Doll</p>
+        </footer>
+      </main>
+
+      {/* Floating Counter Bubble */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <div className="bg-white/10 backdrop-blur-2xl border border-white/20 px-6 py-3 rounded-full flex items-center gap-3 shadow-2xl">
+          <div className="bg-rose-500 p-1.5 rounded-full animate-pulse">
+            <Heart size={14} fill="white" className="text-white" />
+          </div>
+          <span className="text-sm font-black tracking-tight text-white">
+            KISSES: {kissCount}
+          </span>
+        </div>
+      </div>
+
+      {/* Tap Interaction Overlay (Kisses Only) */}
+      {kisses.map((kiss) => (
+        <div
+          key={kiss.id}
+          className="fixed pointer-events-none animate-kiss-pop text-6xl z-[60] select-none"
+          style={{ 
+            left: kiss.x - 30, 
+            top: kiss.y - 30,
+            filter: 'drop-shadow(0 0 15px rgba(244,114,182,0.8))'
+          }}
+        >
+          {kiss.emoji}
+        </div>
+      ))}
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes rain {
+          0% { transform: translateY(-50px); opacity: 0; }
+          30% { opacity: 0.6; }
+          100% { transform: translateY(110vh); opacity: 0; }
+        }
+        @keyframes kiss-pop {
+          0% { transform: scale(0.2) rotate(-15deg); opacity: 0; }
+          20% { transform: scale(1.4) rotate(10deg); opacity: 1; }
+          100% { transform: scale(1) translateY(-200px) rotate(30deg); opacity: 0; }
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes bounce-slow {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-rain { animation: rain linear infinite; }
+        .animate-kiss-pop { animation: kiss-pop 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
+        .animate-marquee { animation: marquee 20s linear infinite; }
+      `}} />
+    </div>
+  );
+};
+
+export default App;
+
